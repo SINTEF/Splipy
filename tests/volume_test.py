@@ -96,6 +96,16 @@ class TestVolume(unittest.TestCase):
         self.assertEqual(v[0, :, 1][1, 1], 1.0)
         self.assertEqual(v[0, :, 1][1, 2], 1.0)
 
+    def test_set_order(self):
+        vol = Volume()
+        vol.set_order(2, 3, 4)
+        self.assertEqual(vol.order(), (2, 3, 4))
+        self.assertEqual(vol.shape, (2, 3, 4))
+        with self.assertRaises(ValueError):
+            vol.set_order(3, 4)
+        with self.assertRaises(ValueError):
+            vol.set_order(2, 3, 4, 5)
+
     def test_raise_order(self):
         # more or less random 3D volume with p=[2,2,1] and n=[4,3,2]
         controlpoints = [
