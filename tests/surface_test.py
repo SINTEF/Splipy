@@ -238,6 +238,21 @@ class TestSurface(unittest.TestCase):
         self.assertAlmostEqual(surf.derivative(0.22, 0.71, d=(0, 3))[0], expect_derivative_3(0.71, 0.22))
         self.assertAlmostEqual(surf.derivative(0.62, 0.71, d=(0, 3))[0], expect_derivative_3(0.71, 0.62))
 
+    def test_set_order(self):
+        for order in ((2, 4), (4, 2), (4, 3)):
+            surf = Surface()
+            surf.set_order(*order)
+            self.assertEqual(surf.order(), order)
+        surf = Surface()
+        surf.set_order(3)
+        self.assertEqual(surf.order(), (3, 3))
+        with self.assertRaises(ValueError):
+            surf.set_order(3, 2)
+        with self.assertRaises(ValueError):
+            surf.set_order(3, 3, 3)
+        with self.assertRaises(ValueError):
+            surf.set_order(2, 4)
+
     def test_raise_order(self):
         # more or less random 2D surface with p=[2,2] and n=[4,3]
         controlpoints = [

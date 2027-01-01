@@ -645,10 +645,9 @@ class SplineObject:
         :raises ValueError: If the order is reduced in any direction.
         :return: self
         """
-        if not args:
-            args = (order,) * self.pardim
-        # if len(order) == 1:
-        # order = [order[0]] * self.pardim
+        args = (order, *args) if args else (order,) * self.pardim
+        if len(args) != self.pardim:
+            raise ValueError("Expected one order or one order per parametric direction")
         if not all(new >= old for new, old in zip(args, self.order())):
             raise ValueError("Cannot lower order using set_order")
 
